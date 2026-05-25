@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QWOP</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a2e; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: 'Courier New', monospace; color: #eee; }
+  #gameContainer { position: relative; }
+  canvas { background: #16213e; border: 2px solid #0f3460; display: block; }
+  #ui { position: absolute; top: 10px; left: 10px; font-size: 14px; }
+  #distance { font-size: 28px; font-weight: bold; color: #e94560; }
+  #keys { position: absolute; top: 10px; right: 10px; display: flex; gap: 5px; }
+  .key { width: 36px; height: 36px; border: 2px solid #444; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; background: #222; transition: background 0.05s, border-color 0.05s; }
+  .key.active { background: #e94560; border-color: #ff6b6b; }
+  #message { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
+  #message h2 { font-size: 32px; color: #e94560; text-shadow: 0 0 10px #e94560; }
+  #message p { font-size: 16px; color: #aaa; margin-top: 8px; }
+  #instructions { margin-top: 12px; font-size: 13px; color: #666; text-align: center; }
+  #instructions span { color: #e94560; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="gameContainer">
+  <canvas id="canvas" width="800" height="400"></canvas>
+  <div id="ui">
+    <div id="distance">0.0 m</div>
+  </div>
+  <div id="keys">
+    <div class="key" id="keyQ">Q</div>
+    <div class="key" id="keyW">W</div>
+    <div class="key" id="keyO">O</div>
+    <div class="key" id="keyP">P</div>
+  </div>
+  <div id="message">
+    <h2>QWOP</h2>
+    <p>Press any key to start</p>
+  </div>
+</div>
+<div id="instructions">
+  <span>Q/W</span> = Left Thigh/Calf &nbsp;|&nbsp; <span>O/P</span> = Right Thigh/Calf &nbsp;|&nbsp; <span>R</span> = Restart
+</div>
+<script src="game.js"></script>
+</body>
+</html>
